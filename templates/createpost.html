@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Post | EduSocial{% endblock %}
+
+{% block content %}
+
+
+<style>
+    /* --- Form Specific Styles --- */
+    .form-container {
+        background: white;
+        border-radius: var(--card-radius);
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .form-label-custom {
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .input-custom {
+        border: 2px solid #f0f0f0;
+        border-radius: 12px;
+        padding: 12px 15px;
+        font-size: 1rem;
+        transition: 0.2s;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .input-custom:focus {
+        border-color: var(--brand-blue);
+        outline: none;
+        background-color: #fcfcff;
+    }
+
+    /* Media Upload Zone */
+    .upload-zone {
+        border: 2px dashed #ccc;
+        border-radius: var(--card-radius);
+        padding: 40px 20px;
+        text-align: center;
+        background-color: #fafafa;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-bottom: 25px;
+    }
+
+    .upload-zone:hover {
+        border-color: var(--brand-blue);
+        background-color: #f0f2ff;
+    }
+
+    .upload-zone i {
+        font-size: 2.5rem;
+        color: var(--brand-blue);
+        margin-bottom: 15px;
+    }
+
+    /* Category Selector */
+    .category-pills {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .category-radio {
+        display: none;
+    }
+
+    .category-label {
+        padding: 8px 18px;
+        border: 2px solid #f0f0f0;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: 0.2s;
+    }
+
+    .category-radio:checked + .category-label {
+        background-color: var(--brand-blue);
+        color: white;
+        border-color: var(--brand-blue);
+    }
+
+    /* Form Footer */
+    .form-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        border-top: 1px solid #eee;
+        padding-top: 20px;
+        margin-top: 10px;
+    }
+
+    .btn-cancel {
+        background: transparent;
+        border: none;
+        font-weight: 600;
+        color: #888;
+    }
+
+</style>
+
+<div class="d-flex align-items-center mb-4">
+    <a href="/" class="btn btn-light rounded-circle me-3"><i class="fa-solid fa-arrow-left"></i></a>
+    <h3 style="font-weight: 800; margin-bottom: 0;">Create Post Update</h3>
+</div>
+
+<form method="POST" class="form-container" enctype="multipart/form-data">
+
+    {{ form.hidden_tag() }}
+
+    <label class="form-label-custom">Featured Image or Document</label>
+
+    <div class="upload-zone" onclick="document.getElementById('image').click()">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <h5>Drag & drop or <span style="color: var(--brand-blue)">browse</span></h5>
+        <p id="filename-display" class="text-muted small">High-res images or PDF guides (Max 10MB)</p>
+
+        {{ form.image(id="image", hidden=True, onchange="showFileName(this)") }}
+    </div>
+
+    {% for error in form.image.errors %}
+        <div class="text-danger small mt-1">{{ error }}</div>
+    {% endfor %}
+
+    <label class="form-label-custom" >Content</label>
+    {{ form.content(class="input-custom", rows="6", style="resize: none;", placeholder="Share your thoughts, tips, or updates with the community...") }}
+
+    {% for error in form.content.errors %}
+        <div class="text-danger small mt-1">{{ error }}</div>
+    {% endfor %}
+
+    <div class="d-flex align-items-center mb-4 mt-3">
+        <div class="form-check form-switch">
+            {{ form.is_public(class="form-check-input", role="switch") }}
+
+            <label class="form-check-label ms-2" style="font-size: 0.9rem; font-weight: 500;">
+                {{ form.is_public.label.text }}
+            </label>
+        </div>
+        <i class="fa-solid fa-circle-info ms-2 text-muted" style="font-size: 0.8rem;"
+           title="Public posts are visible to everyone on the platform."></i>
+    </div>
+
+    <div class="form-footer">
+        {{ form.submit(class="btn-create-post", style="width: auto; margin-top: 0; padding: 10px 40px;") }}
+    </div>
+
+</form>
+
+<div class="mt-4 p-3 bg-light rounded-3" style="border: 1px dashed #ccc;">
+    <small class="text-muted">
+        <i class="fa-solid fa-lightbulb me-2 text-warning"></i>
+        <strong>Tip:</strong> Posts with clear titles and images receive 40% more engagement from the community.
+    </small>
+</div>
+{% endblock %}

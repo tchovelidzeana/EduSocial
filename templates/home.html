@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+
+{% block nav_home_active %}active{% endblock %}
+
+{% block content %}
+
+<div class="d-flex gap-2 mb-4 overflow-auto pb-2">
+    <button class="btn btn-dark rounded-pill px-4">For You</button>
+    <button class="btn btn-outline-dark rounded-pill px-4">Design</button>
+    <button class="btn btn-outline-dark rounded-pill px-4">Science</button>
+</div>
+
+<div class="feed-card">
+    <div class="post-header">
+        <div class="user-info">
+            <div class="avatar">A</div>
+            <div>
+                <div style="font-weight: 700;">ArtsLondon</div>
+                <div style="font-size: 0.85rem; color: #666;">@artslondon • 2h</div>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            {% if current_user.role == "Admin" %}
+            <a href="#"
+               class="text-danger"
+               onclick="return confirm('This is a static HTML post. It cannot be deleted via database.');">
+                <i class="fa-solid fa-trash"></i>
+            </a>
+            {% endif %}
+            <i class="fa-solid fa-ellipsis text-muted" style="cursor: pointer;"></i>
+        </div>
+    </div>
+
+    <div class="post-content">
+        <p class="mb-3">Applications for the <strong>Summer 2025 Graphic Design Exchange</strong> are now open! 🎨
+            Experience life in London while building your portfolio.</p>
+        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80"
+             class="post-image" alt="Design Class">
+
+        <div class="d-flex mb-3">
+            <span class="tag-pill">#StudyAbroad</span>
+            <span class="tag-pill">#GraphicDesign</span>
+            <span class="tag-pill">#ScholarshipAvailable</span>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <div class="d-flex gap-4 text-muted fs-5">
+            <i class="fa-regular fa-heart" style="cursor:pointer"></i>
+            <i class="fa-regular fa-comment" style="cursor:pointer"></i>
+            <i class="fa-solid fa-share-nodes" style="cursor:pointer"></i>
+            <i class="fa-regular fa-bookmark btn-save" style="cursor:pointer"></i>
+        </div>
+        <button class="btn-chat-action">
+            Chat with advisor <i class="fa-regular fa-comment-dots"></i>
+        </button>
+    </div>
+</div>
+
+<div class="feed-card">
+    <div class="post-header">
+        <div class="user-info">
+            <div class="avatar" style="background-color: var(--brand-orange)">H</div>
+            <div>
+                <div style="font-weight: 700;">HarvardExtension</div>
+                <div style="font-size: 0.85rem; color: #666;">@harvardext • 5h</div>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            {% if current_user.role == "Admin" %}
+            <a href="#"
+               class="text-danger"
+               onclick="return confirm('This is a static HTML post. It cannot be deleted via database.');">
+                <i class="fa-solid fa-trash"></i>
+            </a>
+            {% endif %}
+            <i class="fa-solid fa-ellipsis text-muted" style="cursor: pointer;"></i>
+        </div>
+    </div>
+
+    <div class="post-content">
+        <h3>Intro to Computer Science (CS50)</h3>
+        <p class="mt-2">We are launching a new cohort for remote learners. This is a rigorous introduction to the
+            intellectual enterprises of computer science and the art of programming.</p>
+
+        <div class="p-3 bg-light rounded-3 mb-3 border">
+            <strong>📅 Start Date:</strong> Sept 1st, 2025<br>
+            <strong>📍 Location:</strong> Remote / Online<br>
+            <strong>💲 Fee:</strong> Free (Audit) / $150 (Certificate)
+        </div>
+
+        <div class="d-flex mb-3">
+            <span class="tag-pill">#CS50</span>
+            <span class="tag-pill">#Programming</span>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <div class="d-flex gap-4 text-muted fs-5">
+            <i class="fa-regular fa-heart" style="cursor:pointer"></i>
+            <i class="fa-regular fa-comment" style="cursor:pointer"></i>
+            <i class="fa-solid fa-share-nodes" style="cursor:pointer"></i>
+            <i class="fa-regular fa-bookmark btn-save" style="cursor:pointer"></i>
+        </div>
+        <button class="btn-chat-action">
+            Chat with advisor <i class="fa-regular fa-comment-dots"></i>
+        </button>
+    </div>
+</div>
+
+{% for post in posts %}
+
+    {% if post.post_type == 'program' %}
+
+    <div class="feed-card" style="border-left: 5px solid var(--brand-orange);">
+        <div class="post-header">
+            <div class="user-info">
+                <div class="avatar" style="background-color: var(--brand-orange)">
+                    {{ post.user.username[0] }}
+                </div>
+                <div>
+                    <div style="font-weight: 700;">{{ post.user.username }} <i class="fa-solid fa-circle-check text-primary"></i></div>
+                    <div style="font-size: 0.85rem; color: #666;">Sponsored Program</div>
+                </div>
+            </div>
+
+            {% if current_user.role == "Admin" %}
+                <a href="/delete_post/{{ post.id }}" class="text-danger" onclick="return confirm('Delete?');"><i class="fa-solid fa-trash"></i></a>
+            {% endif %}
+        </div>
+
+        <div class="post-content">
+            <h3>{{ post.program_title }}</h3>
+
+            <p class="mt-2">{{ post.content }}</p>
+
+            <div class="p-3 bg-light rounded-3 mb-3 border">
+                <strong>📅 Deadline:</strong> {{ post.deadline }}<br>
+                <strong>📍 Location:</strong> {{ post.location }}<br>
+                <strong>💲 Fee:</strong> {{ post.fee }}
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <button class="btn btn-dark w-100 rounded-pill">Apply Now</button>
+        </div>
+    </div>
+
+    {% else %}
+
+    <div class="feed-card">
+        <div class="post-header">
+            <div class="user-info">
+                <div class="avatar" style="background-color: #333">{{ post.user.username[0] }}</div>
+                <div>
+                    <div style="font-weight: 700;">{{ post.user.username }}</div>
+                </div>
+            </div>
+             {% if current_user.role == "Admin" %}
+                <a href="/delete_post/{{ post.id }}" class="text-danger" onclick="return confirm('Delete?');"><i class="fa-solid fa-trash"></i></a>
+            {% endif %}
+        </div>
+
+        <div class="post-content">
+            <p class="mb-3">{{ post.content }}</p>
+            {% if post.image %}
+            <img src="/static/uploads/{{ post.image }}" class="post-image">
+            {% endif %}
+        </div>
+
+        <div class="action-bar">
+            <div class="d-flex gap-4 text-muted fs-5">
+                <i class="fa-regular fa-heart"></i>
+                <i class="fa-regular fa-comment"></i>
+            </div>
+        </div>
+    </div>
+
+    {% endif %}
+
+{% endfor %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const saveButtons = document.querySelectorAll('.btn-save');
+
+        saveButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Toggle between outline (regular) and solid (filled)
+                if (this.classList.contains('fa-regular')) {
+                    this.classList.remove('fa-regular');
+                    this.classList.add('fa-solid');
+                } else {
+                    this.classList.remove('fa-solid');
+                    this.classList.add('fa-regular');
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock %}

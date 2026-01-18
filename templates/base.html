@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EduSocial - Desktop{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-cream: #FFF8E7;
+            --brand-blue: #1a1aeb;
+            --brand-orange: #ff9900;
+            --text-dark: #222222;
+            --card-radius: 20px;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+
+        .main-layout {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding-top: 20px;
+        }
+
+        /* --- Left Sidebar (Navigation) --- */
+        .sidebar-left {
+            position: sticky;
+            top: 20px;
+            height: calc(100vh - 40px);
+            padding-right: 30px;
+        }
+
+        .brand-logo {
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--brand-blue);
+            margin-bottom: 40px;
+            padding-left: 15px;
+            letter-spacing: -1px;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            padding: 15px 25px;
+            margin-bottom: 10px;
+            border-radius: 50px;
+            transition: all 0.2s;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-link-custom i {
+            margin-right: 20px;
+            font-size: 1.4rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        .nav-link-custom:hover {
+            background-color: rgba(26, 26, 235, 0.1);
+            color: var(--brand-blue);
+        }
+
+        .nav-link-custom.active {
+            font-weight: 800;
+            color: var(--brand-blue);
+        }
+
+        .btn-create-post {
+            background-color: var(--brand-blue);
+            color: white;
+            width: 90%;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            margin-top: 20px;
+            box-shadow: 4px 4px 0px var(--text-dark); /* Retro shadow */
+            transition: transform 0.1s;
+        }
+
+        .btn-create-post:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--text-dark);
+        }
+
+
+        .feed-column {
+            padding-bottom: 100px;
+        }
+
+        .feed-card {
+            background: white;
+            border-radius: var(--card-radius);
+            margin-bottom: 30px;
+            padding: 25px;
+            border: 2px solid transparent; /* Invisible border for hover effect */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .feed-card:hover {
+            border-color: var(--brand-blue);
+            box-shadow: 8px 8px 0px rgba(26, 26, 235, 0.2); /* Pop-out effect */
+            transform: translateY(-2px);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background-color: var(--brand-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+
+        .post-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+        }
+
+        .post-content h3 {
+            font-weight: 800;
+            color: var(--brand-blue);
+            font-size: 1.5rem;
+        }
+
+        .action-bar {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-chat-action {
+            background-color: var(--text-dark);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .btn-chat-action:hover {
+            background-color: var(--brand-blue);
+            transform: scale(1.05);
+        }
+
+        /* --- Right Sidebar (Widgets) --- */
+        .sidebar-right {
+            position: sticky;
+            top: 20px;
+            padding-left: 20px;
+        }
+
+        .widget-card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .widget-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .trend-item {
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .trend-item:hover .trend-header {
+            color: var(--brand-blue);
+        }
+
+        .trend-header {
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .trend-meta {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+
+        .tag-pill {
+            background-color: #eef0ff;
+            color: var(--brand-blue);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+
+        .notif-unread {
+            background-color: rgba(26, 26, 235, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid main-layout">
+    <div class="row">
+
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="sidebar-left">
+                <div class="brand-logo">
+                    Edu<span style="color:var(--text-dark)">Social.</span>
+                    <i class="fa-solid fa-star"
+                       style="font-size: 1rem; color: var(--brand-orange); transform: translateY(-15px);"></i>
+                </div>
+
+                <nav>
+                    <a href="/" class="nav-link-custom {% block nav_home_active %}{% endblock %}">
+                        <i class="fa-solid fa-house"></i> Home
+                    </a>
+                    <a href="#" class="nav-link-custom">
+                        <i class="fa-solid fa-magnifying-glass"></i> Explore
+                    </a>
+                    <a href="/notifications" class="nav-link-custom {% block nav_notif_active %}{% endblock %}">
+                        <i class="fa-regular fa-bell"></i> Notifications <span class="badge bg-danger rounded-pill ms-2"
+                                                                               style="font-size:0.7rem">3</span>
+                    </a>
+                    <a href="/savedprograms" class="nav-link-custom">
+                        <i class="fa-regular fa-bookmark"></i> Saved Programs
+                    </a>
+                    <a href="/profile" class="nav-link-custom">
+                        <i class="fa-regular fa-user"></i> Profile
+                    </a>
+                </nav>
+
+                <a href="/createpost" class="btn-create-post text-decoration-none d-block text-center">
+                    Create post
+                </a>
+                <div class="text-center mt-3">
+                    <img src="{{ url_for('static', filename='tbc-logo.png') }}"
+                         alt="TBC Logo"
+                         style="width: 120px; height: auto;"></div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-12 feed-column">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="sidebar-right">
+
+                <div class="widget-card p-3">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i
+                                class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0" placeholder="Search programs..."
+                               style="box-shadow:none;">
+                    </div>
+                </div>
+
+                <div class="widget-card">
+                    <div class="widget-title">Trending Subjects</div>
+
+                    <div class="trend-item">
+                        <span class="trend-meta">Technology • 12.5k Posts</span>
+                        <span class="trend-header">#ArtificialIntelligence</span>
+                    </div>
+
+                    <div class="trend-item">
+                        <span class="trend-meta">Languages • 5k Posts</span>
+                        <span class="trend-header">#LearnSpanish</span>
+                    </div>
+
+                    <div class="trend-item">
+                        <span class="trend-meta">Exchange • 3k Posts</span>
+                        <span class="trend-header">#ErasmusPlus</span>
+                    </div>
+                </div>
+                {% if current_user.is_authenticated %}
+                <div class="widget-card text-center py-4"
+                     style="border: 2px solid var(--brand-blue); background: #f0f2ff;">
+                    <div class="mb-3">
+                        <i class="fa-solid fa-graduation-cap fa-3x" style="color: var(--brand-blue);"></i>
+                    </div>
+                    <div class="widget-title mb-2">No longer want to use the account?</div>
+                    <div class="d-grid gap-2 px-3">
+                        <a href="/logout" class="btn btn-auth py-2" style="font-size: 0.9rem;">
+                            Log out
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="widget-card text-center py-4"
+                     style="border: 2px solid var(--brand-blue); background: #f0f2ff;">
+                    <div class="mb-3">
+                        <i class="fa-solid fa-graduation-cap fa-3x" style="color: var(--brand-blue);"></i>
+                    </div>
+                    <div class="widget-title mb-2">New to EduSocial?</div>
+                    <div class="d-grid gap-2 px-3">
+                        <a href="/register" class="btn btn-auth py-2" style="font-size: 0.9rem;">
+                            Create Account
+                        </a>
+                        <a href="/login" class="btn btn-outline-dark rounded-pill py-2"
+                           style="font-size: 0.9rem; font-weight: 700;">
+                            Log In
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

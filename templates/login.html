@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Login - EduSocial{% endblock %}
+
+{% block content %}
+<div class="row align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="col-md-6 col-lg-5">
+
+        <div class="auth-card">
+            <div class="text-center mb-4">
+                <div class="brand-logo">
+                    Edu<span style="color:var(--text-dark)">Social.</span>
+                    <i class="fa-solid fa-star"
+                       style="font-size: 1rem; color: var(--brand-orange); transform: translateY(-15px);"></i>
+                </div>
+            </div>
+
+            <h4 class="text-center mb-4 fw-bold">Welcome Back</h4>
+
+            <form action="{{ url_for('login') }}" method="POST">
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold ms-2 small">Email</label>
+                    {{ form.email(class="form-control form-control-auth", placeholder="student@edu.com") }}
+                    {% for error in form.email.errors %}
+                    <span class="text-danger small ms-2">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold ms-2 small">Username</label>
+                    {{ form.username(class="form-control form-control-auth", placeholder="@username") }}
+                    {% for error in form.username.errors %}
+                    <span class="text-danger small ms-2">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold ms-2 small">Password</label>
+                    {{ form.password(class="form-control form-control-auth", placeholder="••••••••") }}
+                    {% for error in form.password.errors %}
+                    <span class="text-danger small ms-2">{{ error }}</span>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn-create-post text-decoration-none d-block text-center w-100 border-0">
+                    Log In
+                </button>
+            </form>
+
+            <div class="text-center mt-4 small">
+                Don't have an account? <a href="/register" class="fw-bold text-decoration-none"
+                                          style="color:var(--brand-blue)">Register here</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
